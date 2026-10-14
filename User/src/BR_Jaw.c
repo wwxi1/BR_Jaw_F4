@@ -34,7 +34,7 @@ float test_data = 0;
     //爪子电机设电流模式，翻转电机设位置模式
     Zmotor[jaw_motor1_id].mode  = Zdrive_Current;
     Zmotor[jaw_motor2_id].mode  = Zdrive_Current;
-    Zmotor[flip_jaw_motor_id]..mode  = Zdrive_Postion;
+    Zmotor[flip_jaw_motor_id].mode  = Zdrive_Postion;
 
     Jaw_convert_t.now_state = Jaw_convert_t.last_state = jaw_State_silence;
 
