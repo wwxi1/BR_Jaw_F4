@@ -7,7 +7,8 @@
 
 jaw_state_t Jaw_state_t;
 jaw_convert_t Jaw_convert_t;
-jaw_grab_data_t Jaw_grab_data_t = {0, 0};
+jaw_grab_data_t Jaw_grab_pos_data_t = {0, 0};
+jaw_grab_data_t Jaw_grab_cur_data_t = {0, 0};
 jaw_flip_data_t Jaw_flip_data_t = {0, 0};
 
 bool is_flip = false;
@@ -32,8 +33,13 @@ float test_data = 0;
     is_jaw_Begin  = true;
 
     //爪子电机设电流模式，翻转电机设位置模式
-    Zmotor[jaw_motor1_id].mode  = Zdrive_Current;
-    Zmotor[jaw_motor2_id].mode  = Zdrive_Current;
+    // Zmotor[jaw_motor1_id].mode  = Zdrive_Current;
+    // Zmotor[jaw_motor2_id].mode  = Zdrive_Current;
+    // Zmotor[flip_jaw_motor_id].mode  = Zdrive_Postion;
+
+    //爪子电机与翻转电机均设位置模式
+    Zmotor[jaw_motor1_id].mode  = Zdrive_Postion;
+    Zmotor[jaw_motor2_id].mode  = Zdrive_Postion;
     Zmotor[flip_jaw_motor_id].mode  = Zdrive_Postion;
 
     Jaw_convert_t.now_state = Jaw_convert_t.last_state = jaw_State_silence;
@@ -42,14 +48,26 @@ float test_data = 0;
 
 static void jaw_grab_big()
 {
-    Zmotor[jaw_motor1_id].valSetNow.current_A = Jaw_grab_data_t.model_1_data;
-    Zmotor[jaw_motor2_id].valSetNow.current_A= Jaw_grab_data_t.model_1_data;
+    //电流
+    // Zmotor[jaw_motor1_id].valSetNow.current_A = Jaw_grab_cur_data_t.model_1_data;
+    // Zmotor[jaw_motor2_id].valSetNow.current_A= Jaw_grab_cur_data_t.model_1_data;
+    //位置
+    Zmotor[jaw_motor1_id].valSetNow.pos_deg = Jaw_grab_pos_data_t.model_1_data;
+    Zmotor[jaw_motor2_id].valSetNow.pos_deg= Jaw_grab_pos_data_t.model_1_data;
+
+
 }
 
 static void jaw_grab_small()
 {
-    Zmotor[jaw_motor1_id].valSetNow.current_A = Jaw_grab_data_t.model_2_data;
-    Zmotor[jaw_motor2_id].valSetNow.current_A = Jaw_grab_data_t.model_2_data;
+     //电流
+    // Zmotor[jaw_motor1_id].valSetNow.current_A = Jaw_grab_cur_data_t.model_2_data;
+    // Zmotor[jaw_motor2_id].valSetNow.current_A= Jaw_grab_cur_data_t.model_2_data;
+    //位置
+    Zmotor[jaw_motor1_id].valSetNow.pos_deg = Jaw_grab_pos_data_t.model_2_data;
+    Zmotor[jaw_motor2_id].valSetNow.pos_deg= Jaw_grab_pos_data_t.model_2_data;
+
+
 }
 
 

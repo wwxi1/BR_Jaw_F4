@@ -411,12 +411,12 @@ static void Zdrive_RunMachine(Zdrive *motor, uint8_t id)
 
     case Zdrive_Current:
 
-        // if (fabs(motor->valSetNow.current_A - motor->valSetPre.current_A) > 0.05f)
-        // {
-        //     motor->valSetPre.current_A = motor->valSetNow.current_A;
-        //     ZdriveSet(motor->valSetNow.current_A, id, CurIn);
-        // }
-        // break;
+        if (fabs(motor->valSetNow.current_A - motor->valSetPre.current_A) > 0.05f)
+        {
+            motor->valSetPre.current_A = motor->valSetNow.current_A;
+            ZdriveSet(motor->valSetNow.current_A, id, CurIn);
+        }
+        break;
 
         //  建议自行把控调用频率,如果要使用Func任务层周期调用,建议 1kHz 或更低,否则可能出现电流环抖动
         //以下代码有shit,一切换到电流模式，不设定电流值就就疯转
