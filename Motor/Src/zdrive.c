@@ -374,6 +374,8 @@ static void Zdrive_SwitchMachine(Zdrive *motor, uint8_t id)
     {
     case Zdrive_Disable:
     case Zdrive_Current:
+        motor->valSetNow.current_A = 0.f;
+        motor->valSetPre.current_A = 0.f;
         break;
     case Zdrive_Speed:
         motor->valSetNow.speed_rpm = 0.f;
@@ -419,7 +421,7 @@ static void Zdrive_RunMachine(Zdrive *motor, uint8_t id)
         break;
 
         //  建议自行把控调用频率,如果要使用Func任务层周期调用,建议 1kHz 或更低,否则可能出现电流环抖动
-        //以下代码有shit,一切换到电流模式，不设定电流值就就疯转
+        //以下代码有bug,一切换到电流模式，不设定电流值就就疯转
         // ZdriveSetMIT(motor->valSetNow.speed_rpm, motor->valSetNow.pos_deg, motor->valSetNow.current_A,
         //               motor->param.kpPos, motor->param.kpVel, id);
         // break;
